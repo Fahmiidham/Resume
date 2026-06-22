@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Fahmi Idham | Electronic Engineering Technology Student</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0c1b2e;
+      --panel: rgba(15, 30, 48, 0.78);
+      --panel-solid: #10243a;
+      --line: rgba(120, 190, 255, 0.18);
+      --text: #eaf4ff;
+      --muted: #a9bfd8;
+      --accent: #35c2ff;
+      --accent-2: #67ffd6;
+      --glow: rgba(53, 194, 255, 0.45);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+      --max: 1150px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(53, 194, 255, 0.13), transparent 28%),
+        radial-gradient(circle at 80% 15%, rgba(103, 255, 214, 0.08), transparent 25%),
+        linear-gradient(180deg, #050c16 0%, #081423 35%, #091728 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .background-grid,
+    .background-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .background-grid {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 45px 45px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.15));
+    }
+
+    .background-particles span {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(103, 255, 214, 0.75);
+      box-shadow: 0 0 18px rgba(103, 255, 214, 0.5);
+      animation: floatParticle linear infinite;
+      opacity: 0.7;
+    }
+
+    .background-particles span:nth-child(1) { left: 8%;  animation-duration: 15s; animation-delay: -2s; top: 85%; }
+    .background-particles span:nth-child(2) { left: 18%; animation-duration: 18s; animation-delay: -7s; top: 92%; }
+    .background-particles span:nth-child(3) { left: 31%; animation-duration: 14s; animation-delay: -4s; top: 88%; }
+    .background-particles span:nth-child(4) { left: 47%; animation-duration: 20s; animation-delay: -11s; top: 95%; }
+    .background-particles span:nth-child(5) { left: 59%; animation-duration: 16s; animation-delay: -3s; top: 90%; }
+    .background-particles span:nth-child(6) { left: 71%; animation-duration: 21s; animation-delay: -8s; top: 87%; }
+    .background-particles span:nth-child(7) { left: 83%; animation-duration: 17s; animation-delay: -5s; top: 94%; }
+    .background-particles span:nth-child(8) { left: 91%; animation-duration: 19s; animation-delay: -9s; top: 89%; }
+
+    @keyframes floatParticle {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 31, 0.7);
+      border-bottom: 1px solid rgba(120, 190, 255, 0.12);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--accent-2);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      padding: 80px 0 50px;
+    }
+
+    .hero-text {
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(103, 255, 214, 0.3);
+      border-radius: 999px;
+      color: var(--accent-2);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+      background: rgba(103, 255, 214, 0.07);
+      box-shadow: 0 0 0 1px rgba(103, 255, 214, 0.05) inset;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      text-shadow: 0 0 22px rgba(53, 194, 255, 0.28);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+      font-size: 1.02rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #1b7cff);
+      color: #001220;
+      box-shadow: 0 0 30px rgba(53, 194, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(53, 194, 255, 0.32);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+
+    .info-card span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 420px;
+      animation: fadeIn 1.4s ease forwards;
+    }
+
+    .circuit-core {
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle, rgba(53, 194, 255, 0.28) 0%, rgba(53, 194, 255, 0.08) 34%, rgba(10, 22, 40, 0.95) 70%);
+      border: 1px solid rgba(103, 255, 214, 0.22);
+      box-shadow:
+        0 0 40px rgba(53, 194, 255, 0.24),
+        inset 0 0 40px rgba(103, 255, 214, 0.06);
+      overflow: hidden;
+    }
+
+    .circuit-core::before,
+    .circuit-core::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(103, 255, 214, 0.2);
+      animation: spin 14s linear infinite;
+    }
+
+    .circuit-core::after {
+      inset: 48px;
+      border-style: solid;
+      border-color: rgba(53, 194, 255, 0.15);
+      animation-direction: reverse;
+      animation-duration: 18s;
+    }
+
+    .chip {
+      position: absolute;
+      inset: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(145deg, #0e2b45, #091625);
+      border: 1px solid rgba(103, 255, 214, 0.22);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 25px rgba(53, 194, 255, 0.16);
+    }
+
+    .chip span {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .trace {
+      position: absolute;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      height: 2px;
+      opacity: 0.8;
+      animation: pulseLine 2.8s infinite;
+    }
+
+    .trace.t1 { top: 28%; left: -10%; width: 150px; transform: rotate(12deg); }
+    .trace.t2 { bottom: 30%; right: -10%; width: 150px; transform: rotate(-14deg); animation-delay: 0.8s; }
+    .trace.t3 { top: 50%; right: -18%; width: 180px; transform: rotate(0deg); animation-delay: 1.5s; }
+    .trace.t4 { bottom: 18%; left: -12%; width: 170px; transform: rotate(22deg); animation-delay: 0.3s; }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      margin-bottom: 26px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .glass-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .about-grid,
+    .resume-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .about-text p + p {
+      margin-top: 14px;
+    }
+
+    .contact-list li,
+    .skill-list li,
+    .highlights li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .contact-list strong,
+    .timeline-item h3,
+    .skill-category h3,
+    .award h3 {
+      color: var(--text);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid rgba(53, 194, 255, 0.16);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 26px;
+      padding-left: 16px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 16px var(--glow);
+    }
+
+    .timeline-item span {
+      display: inline-block;
+      font-size: 0.92rem;
+      color: var(--accent-2);
+      margin-bottom: 5px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-category {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-5px);
+      border-color: rgba(103, 255, 214, 0.28);
+    }
+
+    .skill-category h3 {
+      margin-bottom: 14px;
+      font-size: 1.08rem;
+    }
+
+    .skill-list li {
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+
+    .experience-card,
+    .award-card {
+      margin-top: 24px;
+    }
+
+    .experience-card h3,
+    .award-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .experience-card .meta,
+    .award .meta {
+      color: var(--accent-2);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .highlights li {
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      padding: 36px 0 50px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 30px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseLine {
+      0%, 100% {
+        opacity: 0.3;
+        filter: drop-shadow(0 0 2px var(--accent));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 10px var(--accent));
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-wrap,
+      .about-grid,
+      .resume-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-wrap {
+        padding-top: 60px;
+      }
+
+      .quick-info {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .glass-card,
+      .skill-category {
+        padding: 22px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .cta-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-grid"></div>
+  <div class="background-particles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">Fahmi Idham</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-text">
+          <div class="tag">Electronic Engineering Technology Student</div>
+          <h1>Muhammad Fahmi Idham <span>Bin Md Daud</span></h1>
+          <p>
+            Dedicated and fast-learning engineering student with a strong foundation in digital electronics,
+            embedded systems, circuit troubleshooting, and hardware-software integration. Passionate about
+            applying technical knowledge in real engineering environments while continuously building professional expertise.
+          </p>
+
+          <div class="cta-group">
+            <a class="btn btn-primary" href="mailto:muhammadfahmiidham@gmail.com">Email Me</a>
+            <a class="btn btn-secondary" href="#contact">View Contact</a>
+          </div>
+
+          <div class="quick-info">
+            <div class="info-card">
+              <strong>CGPA 3.32</strong>
+              <span>Diploma achievement</span>
+            </div>
+            <div class="info-card">
+              <strong>Gold Medal</strong>
+              <span>INNOCOM 2022 FYP</span>
+            </div>
+            <div class="info-card">
+              <strong>Dean's List</strong>
+              <span>Semester 1 & 2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="circuit-core">
+            <div class="trace t1"></div>
+            <div class="trace t2"></div>
+            <div class="trace t3"></div>
+            <div class="trace t4"></div>
+            <div class="chip">
+              <span>Embedded<br />Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>Professional Summary</h2>
+          <p>
+            A professional portfolio website designed with a modern electronic engineering theme, highlighting academic background, technical capability, and hands-on experience.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-text">
+            <p>
+              I am currently pursuing a <strong>Bachelor of Electronic Engineering Technology (Electronic System) with Honours</strong> at Universiti Malaysia Perlis. I previously completed a <strong>Diploma in Electronic Engineering (Computer)</strong> at Politeknik Tuanku Syed Sirajuddin.
+            </p>
+            <p>
+              My background includes digital electronics, microcontroller development, embedded programming, circuit analysis, and computer hardware troubleshooting. I am known for strong problem-solving skills, adaptability, and a proactive learning attitude.
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <ul class="contact-list">
+              <li><strong>Name:</strong> Muhammad Fahmi Idham Bin Md Daud</li>
+              <li><strong>Location:</strong> Baling, Kedah Darul Aman</li>
+              <li><strong>Phone:</strong> +60 17-483 4230</li>
+              <li><strong>Email:</strong> muhammadfahmiidham@gmail.com</li>
+              <li><strong>Focus Areas:</strong> Embedded systems, digital electronics, troubleshooting, microcontrollers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>Education & Certifications</h2>
+          <p>
+            Academic journey in engineering, computer systems, and technical foundations that support practical electronic development work.
+          </p>
+        </div>
+
+        <div class="resume-grid">
+          <div class="glass-card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <span>2024 - Current</span>
+                <h3>Bachelor of Electronic Engineering Technology (Electronic System) with Honours</h3>
+                <p>Universiti Malaysia Perlis</p>
+              </div>
+
+              <div class="timeline-item">
+                <span>2020 - 2023</span>
+                <h3>Diploma in Electronic Engineering (Computer)</h3>
+                <p>Politeknik Tuanku Syed Sirajuddin, Arau, Perlis</p>
+                <p>CGPA: 3.32</p>
+              </div>
+
+              <div class="timeline-item">
+                <span>2015 - 2019</span>
+                <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+                <p>Sekolah Model Khas Baling</p>
+                <p>Result: 5A, 1B, 3D</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <span>Academic Recognition</span>
+                <h3>Dean's List</h3>
+                <p>Semester 1 and Semester 2</p>
+              </div>
+
+              <div class="timeline-item">
+                <span>English Proficiency</span>
+                <h3>MUET</h3>
+                <p>Band 3.5</p>
+              </div>
+
+              <div class="timeline-item">
+                <span>Project Achievement</span>
+                <h3>INNOCOM 2022 Gold Medal</h3>
+                <p>Final Year Project (FYP)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>Technical Skills</h2>
+          <p>
+            Core competencies across electronics, embedded development, programming, and computer system support.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3>Electronics & Embedded Systems</h3>
+            <ul class="skill-list">
+              <li>Digital Electronics and Logic Design</li>
+              <li>Analog Circuit Fundamentals</li>
+              <li>Electronic Troubleshooting and Diagnostics</li>
+              <li>Sensor and Actuator Integration</li>
+              <li>Microcontroller and Embedded Systems: Arduino, ESP32, PIC</li>
+              <li>Strong understanding of microcontroller applications</li>
+              <li>Exposure to FPGA and Verilog-based digital design</li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h3>Programming & Software</h3>
+            <ul class="skill-list">
+              <li>C and C++ for embedded programming</li>
+              <li>Verilog HDL for digital design and simulation</li>
+              <li>MATLAB and Simulink for basic modelling and analysis</li>
+              <li>HTML basics for simple web development</li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h3>Computer Hardware</h3>
+            <ul class="skill-list">
+              <li>Computer hardware maintenance and repair</li>
+              <li>Troubleshooting PC systems</li>
+              <li>Desktop and laptop component replacement</li>
+              <li>Operating systems installation and configuration</li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h3>Networking & Systems</h3>
+            <ul class="skill-list">
+              <li>Basic networking concepts: TCP/IP, routing, configuration</li>
+              <li>Windows and Linux basics</li>
+              <li>Driver installation and software setup</li>
+              <li>Malware removal and system optimization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>Experience</h2>
+          <p>
+            Practical industry exposure through technical support, maintenance, and system troubleshooting work.
+          </p>
+        </div>
+
+        <div class="glass-card experience-card">
+          <h3>Computer Technician</h3>
+          <span class="meta">TWL Computer Centre Sdn. Bhd. | 2023 - 2024</span>
+          <ul class="highlights">
+            <li>Performed troubleshooting, repair, and maintenance of desktop PCs, laptops, and computer peripherals.</li>
+            <li>Diagnosed hardware failures, replaced faulty components, and conducted system upgrades.</li>
+            <li>Installed and configured operating systems, software applications, and hardware drivers.</li>
+            <li>Conducted malware removal, system formatting, and performance optimization.</li>
+            <li>Strengthened practical technical support, diagnostics, and problem-solving abilities in a real work environment.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>Achievements</h2>
+          <p>
+            Recognition earned through academic performance and project-based innovation.
+          </p>
+        </div>
+
+        <div class="resume-grid">
+          <div class="glass-card award">
+            <h3>INNOCOM 2022 Gold Medal</h3>
+            <span class="meta">Final Year Project</span>
+            <p>
+              Awarded a Gold Medal for Final Year Project presentation and innovation, reflecting technical creativity, project execution, and applied engineering skills.
+            </p>
+          </div>
+
+          <div class="glass-card award">
+            <h3>Dean's List</h3>
+            <span class="meta">Semester 1 & 2</span>
+            <p>
+              Recognized for strong academic performance during diploma studies, demonstrating discipline, consistency, and commitment to excellence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p>
+            Available for internship opportunities, engineering-related roles, and technical collaboration.
+          </p>
+        </div>
+
+        <div class="glass-card">
+          <ul class="contact-list">
+            <li><strong>Full Name:</strong> Muhammad Fahmi Idham Bin Md Daud</li>
+            <li><strong>Phone:</strong> +60 17-483 4230</li>
+            <li><strong>Email:</strong> <a href="mailto:muhammadfahmiidham@gmail.com">muhammadfahmiidham@gmail.com</a></li>
+            <li><strong>Location:</strong> Baling, Kedah Darul Aman, Malaysia</li>
+            <li><strong>Current Study:</strong> Bachelor of Electronic Engineering Technology (Electronic System) with Honours</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Muhammad Fahmi Idham Bin Md Daud | Electronic Engineering Technology Portfolio</p>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
